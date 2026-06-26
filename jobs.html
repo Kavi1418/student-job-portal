@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs - CareerConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <link rel="stylesheet" href="jobs.css">
+</head>
+<body>
+
+<!-- Global Layout Wrapper -->
+<div class="portal-container">
+  
+  <!-- Left Permanent Sidebar Menu (Matches screenshot) -->
+  <aside class="portal-sidebar" id="portalSidebar">
+    <div class="sidebar-logo">
+      <h2>JobPortal</h2>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link active">Home</a>
+      <a href="jobs.html" class="sidebar-link">Jobs</a>
+      <a href="saved-jobs.html" class="sidebar-link">Saved Jobs</a>
+      <a href="my-applications.html" class="sidebar-link">My Applications</a>
+      <a href="#" class="sidebar-link">Companies</a>
+      <a href="post-job.html" class="sidebar-link">Post a Job</a>
+      <a href="profile.html" class="sidebar-link">Profile</a>
+      <a href="#" class="sidebar-link">Settings</a>
+    </nav>
+    
+    <!-- Profile shortcut promo card in sidebar -->
+    <div class="sidebar-promo-card">
+      <h3>Create Your Profile</h3>
+      <p>Get noticed by top companies and get your dream job faster.</p>
+      <a href="profile.html" class="btn-promo">Create Profile</a>
+    </div>
+    
+    <!-- Dark Mode Toggle inside Sidebar -->
+    <div class="sidebar-footer">
+      <div class="darkmode-sidebar-toggle">
+        <span class="mode-label">Dark Mode</span>
+        <label class="switch">
+          <input type="checkbox" id="themeToggleCheckbox" onchange="toggleTheme()">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Main Scrollable Area -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMobileSidebar()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); z-index:999; backdrop-filter:blur(3px);"></div>
+  
+  <main class="portal-main">
+    
+    <!-- Top Header -->
+    <header class="main-header" style="position: relative; text-align: center;">
+      <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleMobileSidebar()" style="position: absolute; left: 0; top: 10px;">☰</button>
+      
+      <div class="header-welcome" style="display: inline-block;">
+        <h1>Find Your Dream Job</h1>
+        <p>Explore thousands of job opportunities and find the perfect fit for you.</p>
+      </div>
+      
+      <!-- Profile & Notifications in Corner -->
+      <div style="position: absolute; right: 0; top: 10px; display: flex; align-items: center; gap: 15px;">
+        
+        <!-- Notification Bell -->
+        <div class="notification-container" style="position: relative; cursor: pointer;" onclick="toggleNotifications()">
+          <span class="material-symbols-outlined" style="font-size: 28px; color: #64748b; margin-top: 5px;">notifications</span>
+          <span id="notifBadge" style="display:none; position: absolute; top: 2px; right: 2px; background: #ef4444; width: 10px; height: 10px; border-radius: 50%; border: 2px solid white;"></span>
+          
+          <!-- Dropdown -->
+          <div id="notifDropdown" style="display:none; position: absolute; top: 40px; right: -20px; width: 300px; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; z-index: 1000; text-align: left; padding: 10px 0;">
+            <div style="padding: 10px 15px; border-bottom: 1px solid #e2e8f0; font-weight: 700; color: #1e293b;">Notifications</div>
+            <div id="notifList" style="max-height: 300px; overflow-y: auto;">
+              <!-- JS Injected -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Icon -->
+        <div class="header-profile" style="cursor: pointer;" onclick="window.location.href='profile.html'" title="View Profile">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="#cbd5e1" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="12" fill="#f1f5f9"/>
+            <path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" fill="#94a3b8"/>
+            <path d="M12 14C8.68629 14 6 16.6863 6 20V21H18V20C18 16.6863 15.3137 14 12 14Z" fill="#94a3b8"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <div class="search-bar-wrapper">
+        <input type="text" id="searchInput" placeholder="Search jobs, companies or skills...">
+        <button id="searchBtn" class="btn-search">Search</button>
+      </div>
+      
+      <!-- Instant Top Inline Dropdown Filters (Matches Screenshot) -->
+      <div class="instant-filters-row">
+        <div class="dropdown-filter-item">
+          <select id="typeFilter" onchange="filterJobs()">
+            <option value="">All Jobs</option>
+            <option value="Full Time">Full Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Part Time">Part Time</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+        </div>
+        
+        <div class="dropdown-filter-item">
+          <select id="locationSelect" onchange="filterJobs()">
+            <option value="">Location</option>
+            <!-- Locations populated dynamically -->
+          </select>
+        </div>
+        
+        <div class="dropdown-filter-item">
+          <select id="salaryFilter" onchange="filterJobs()">
+            <option value="">Salary Range</option>
+            <option value="10000">₹10,000+ /month</option>
+            <option value="20000">₹20,000+ /month</option>
+            <option value="3">₹3 LPA+</option>
+            <option value="6">₹6 LPA+</option>
+            <option value="10">₹10 LPA+</option>
+          </select>
+        </div>
+
+        <button class="more-filters-btn" onclick="toggleMoreFilters()">
+          <span>More Filters</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Detailed Filters Panel -->
+      <div class="more-filters-panel collapsed" id="moreFiltersPanel">
+        <div class="more-filters-grid" id="locationCheckboxesGroup">
+          <!-- Dynamically generated filters and checkboxes go here -->
+        </div>
+        <button id="clearFiltersBtn" class="clear-filters-btn" onclick="clearAllFilters()">Clear All Filters</button>
+      </div>
+    </section>
+
+    <!-- Featured Jobs Section -->
+    <section class="section-container">
+      <div class="section-header">
+        <h2>Featured Jobs</h2>
+        <a href="#" class="view-all-link">View All</a>
+      </div>
+      <div class="featured-jobs-grid" id="featuredJobsGrid">
+        <!-- Will be populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Latest Jobs Section -->
+    <section class="section-container">
+      <div class="section-header">
+        <h2>Latest Jobs</h2>
+        <a href="#" class="view-all-link">View All</a>
+      </div>
+      <div class="latest-jobs-list" id="latestJobsList">
+        <!-- Loaded dynamically -->
+      </div>
+    </section>
+
+    <!-- Top Companies Hiring -->
+    <section class="section-container">
+      <div class="section-header">
+        <h2>Top Companies Hiring</h2>
+        <a href="#" class="view-all-link">View All</a>
+      </div>
+      <div class="companies-logos-row">
+        <a href="https://careers.google.com/" target="_blank" class="company-logo-card"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.google.com&size=128" alt="Google"></a>
+        <a href="https://careers.microsoft.com/" target="_blank" class="company-logo-card"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.microsoft.com&size=128" alt="Microsoft"></a>
+        <a href="https://www.amazon.jobs/" target="_blank" class="company-logo-card"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.amazon.com&size=128" alt="Amazon"></a>
+        <a href="https://www.tata.com/careers" target="_blank" class="company-logo-card"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.tata.com&size=128" alt="TATA"></a>
+        <a href="https://www.infosys.com/careers.html" target="_blank" class="company-logo-card"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.infosys.com&size=128" alt="Infosys"></a>
+        <a href="https://careers.wipro.com/" target="_blank" class="company-logo-card"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.wipro.com&size=128" alt="Wipro"></a>
+        <a href="https://www.accenture.com/in-en/careers" target="_blank" class="company-logo-card"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.accenture.com&size=128" alt="Accenture"></a>
+      </div>
+    </section>
+
+    <!-- Subscription Promo Banner -->
+    <section class="subscription-banner">
+      <div class="banner-left">
+        <div>
+          <h3>Don't miss your dream job!</h3>
+          <p>Get daily job alerts and be the first to apply.</p>
+        </div>
+      </div>
+      <div class="banner-right">
+        <input type="email" id="subscribeEmailInput" placeholder="Enter your email">
+        <button id="subscribeBtn" class="btn-subscribe">Subscribe</button>
+      </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="portal-footer">
+      <div class="footer-bottom">
+        <div class="footer-logo">JobPortal</div>
+        <div class="footer-links">
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Help Center</a>
+        </div>
+        <div class="copyright">© 2026 JobPortal. All rights reserved.</div>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Apply Modal -->
+<div id="applyModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeModal">&times;</span>
+    <h2 id="modalJobTitle">Apply for Job</h2>
+    <form id="applyForm">
+      <input type="text" id="applicantName" placeholder="Full Name" required>
+      <input type="email" id="applicantEmail" placeholder="Email Address" required>
+      <input type="text" id="portfolioLink" placeholder="Portfolio / LinkedIn URL" required>
+      <input type="text" id="applicantSkills" placeholder="Your Key Skills (e.g. HTML, React, Node)" required>
+      <label for="resumeUpload" style="display:block; text-align:left; margin-bottom:8px; font-weight:500; color: #555;">Upload Resume:</label>
+      <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx" required style="border: none; padding: 0; box-shadow: none; margin-bottom: 20px;">
+      <button type="submit" class="submit-apply-btn">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast">Message</div>
+
+<script src="jobs.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Job - CareerConnect</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user || user.role !== "recruiter") {
+      alert("Access Denied: Recruiter Only. Please login.");
+      window.location.href = "login.html";
+    }
+  </script>
+  
+  <style>
+    body { background: #f8fafc; }
+    .post-job-container {
+      max-width: 800px;
+      margin: 60px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    }
+    .post-job-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .post-job-header h1 {
+      color: #1e1b4b;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .post-job-header p {
+      color: #64748b;
+    }
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+    .form-row {
+      display: flex;
+      gap: 20px;
+    }
+    .form-row .form-group {
+      flex: 1;
+    }
+    .submit-btn {
+      width: 100%;
+      background: #7c3aed;
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+    .submit-btn:hover {
+      background: #6d28d9;
+      transform: translateY(-2px);
+    }
+    
+    /* Success Message */
+    #successMessage {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="window.location.href='index.html'" style="cursor:pointer;">
+      <span class="logo-icon">🚀</span>
+      CareerConnect
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="interview.html">Companies</a>
+      <a href="post-job.html" style="color: #7c3aed; font-weight: 600;">Post a Job</a>
+      <a href="profile.html" class="profile-link">Profile</a>
+    </div>
+  </nav>
+
+  <div class="post-job-container">
+    <div class="post-job-header">
+      <h1>Post a New Job</h1>
+      <p>Fill out the details below to publish an opportunity to thousands of candidates.</p>
+    </div>
+
+    <div id="successMessage">🎉 Job posted successfully! Redirecting to jobs board...</div>
+
+    <form id="postJobForm">
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="jobTitle">Job Title *</label>
+          <input type="text" id="jobTitle" class="form-control" placeholder="e.g. Senior Product Designer" required>
+        </div>
+        <div class="form-group">
+          <label for="companyName">Company Name *</label>
+          <input type="text" id="companyName" class="form-control" placeholder="e.g. Google, Zoho" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="location">Location *</label>
+          <input type="text" id="location" class="form-control" placeholder="e.g. Bangalore, Remote" required>
+        </div>
+        <div class="form-group">
+          <label for="jobType">Job Type *</label>
+          <select id="jobType" class="form-control" required>
+            <option value="Full Time">Full Time</option>
+            <option value="Part Time">Part Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Contract">Contract</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="salary">Monthly Salary (₹) *</label>
+          <input type="number" id="salary" class="form-control" placeholder="e.g. 50000" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Job Description</label>
+        <textarea id="description" class="form-control" rows="5" placeholder="Describe the responsibilities, requirements, and benefits..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Post Job to Board</button>
+    </form>
+  </div>
+
+  <script src="post-job.js"></script>
+</body>
+</html>

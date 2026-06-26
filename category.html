@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category Jobs - CareerConnect</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="jobs.css">
+  <style>
+    /* Specific styles for category page */
+    .category-hero {
+      background: linear-gradient(135deg, #7c3aed, #4c1d95);
+      color: white;
+      padding: 60px 8%;
+      text-align: center;
+      border-radius: 0 0 40px 40px;
+      margin-bottom: 40px;
+    }
+    .category-hero h1 { font-size: 42px; margin-bottom: 10px; }
+    .category-hero p { font-size: 18px; opacity: 0.9; }
+    .jobs-container { padding: 0 8% 80px; }
+    
+    /* Hide the sidebar layout from jobs.css */
+    .portal-container { display: block; height: auto; overflow: visible; }
+    .portal-main { width: 100%; margin: 0; background: transparent; padding: 0; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">CareerConnect</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+    <div class="nav-buttons">
+      <button id="themeToggle" onclick="toggleTheme()">🌙</button>
+      <a href="login.html"><button class="login-btn">Login</button></a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="category-hero">
+    <h1 id="categoryTitle">Opportunities</h1>
+    <p id="categorySubtitle">Find the best internships and jobs tailored for you.</p>
+  </section>
+
+  <!-- Jobs Grid Container -->
+  <div class="jobs-container">
+    <div class="section-title">
+      <h2>Available Positions</h2>
+    </div>
+    
+    <div class="jobs-grid" id="categoryJobsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+      <!-- Jobs will be populated here by JS -->
+    </div>
+  </div>
+
+  <!-- Apply Modal (Reused) -->
+  <div id="applyModal" class="modal" style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+    <div class="modal-content" style="background:white; margin:10% auto; padding:30px; border-radius:15px; max-width:500px; position:relative;">
+      <span class="close-btn" id="closeModal" style="position:absolute; right:20px; top:15px; font-size:24px; cursor:pointer;">&times;</span>
+      <h2 id="modalJobTitle" style="color:#7c3aed; margin-bottom:20px;">Apply for Job</h2>
+      <form id="applyForm" style="display:flex; flex-direction:column; gap:15px;">
+        <input type="text" id="applicantName" placeholder="Full Name" required style="padding:12px; border-radius:8px; border:1px solid #ddd;">
+        <input type="email" id="applicantEmail" placeholder="Email Address" required style="padding:12px; border-radius:8px; border:1px solid #ddd;">
+        <input type="text" id="portfolioLink" placeholder="Portfolio / LinkedIn URL" required style="padding:12px; border-radius:8px; border:1px solid #ddd;">
+        <label for="resumeUpload" style="font-weight:500; color: #555;">Upload Resume:</label>
+        <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx" required>
+        <button type="submit" style="background:#7c3aed; color:white; padding:12px; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Message</div>
+
+  <script src="category.js"></script>
+</body>
+</html>

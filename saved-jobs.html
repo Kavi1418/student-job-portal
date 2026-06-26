@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Jobs - CareerConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="jobs.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #faf7ff, #f3efff);
+      padding: 40px 20px;
+    }
+    .dashboard-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.06);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      background: #ede9fe;
+      color: #7c3aed;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      background: #ddd6fe;
+      transform: translateY(-2px);
+    }
+    
+    .saved-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .saved-card {
+      background: #fafafa;
+      border: 1px solid #f0f0f0;
+      padding: 20px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .saved-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.06);
+      border-color: #e9e3ff;
+    }
+
+    .saved-job-info h2 {
+      font-size: 1.2rem;
+      color: #7c3aed;
+      margin-bottom: 5px;
+    }
+
+    .saved-job-info p {
+      color: #4b5563;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .saved-job-info span {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #6b21a8;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 5px;
+    }
+
+    .remove-btn {
+      background: #fee2e2;
+      color: #ef4444;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .remove-btn:hover {
+      background: #fecaca;
+      transform: translateY(-1px);
+    }
+    
+    .apply-now-btn {
+      background: #7c3aed;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-right: 8px;
+      transition: all 0.2s ease;
+    }
+    .apply-now-btn:hover {
+      background: #6d28d9;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .saved-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      .saved-card-actions {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <header class="header">
+      <div>
+        <h1 style="color: #7c3aed; margin-bottom: 5px;">❤️ Saved Jobs</h1>
+        <p style="color: #666; font-size: 14px;">Your saved opportunities in one place.</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
+        <a href="jobs.html" class="nav-btn">Back to Jobs</a>
+      </div>
+    </header>
+
+    <main id="savedContainer" class="saved-grid">
+      <p style="text-align: center; color: #666;">Loading saved jobs...</p>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Message</div>
+
+  <script src="saved-jobs.js"></script>
+</body>
+</html>

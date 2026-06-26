@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerConnect - Student Job Portal</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">CareerConnect</div>
+
+    <div class="nav-links">
+      <div class="nav-item">
+        <a href="index.html">Home</a>
+      </div>
+      
+      <div class="nav-item">
+        <a href="jobs.html">Jobs</a>
+        <div class="mega-menu">
+          <div class="mega-column">
+            <h4>Popular categories</h4>
+            <a href="jobs.html">IT jobs</a>
+            <a href="jobs.html">Sales jobs</a>
+            <a href="jobs.html">Marketing jobs</a>
+            <a href="jobs.html">Data Science jobs</a>
+            <a href="jobs.html">HR jobs</a>
+            <a href="jobs.html">Engineering jobs</a>
+          </div>
+          <div class="mega-column">
+            <h4>Jobs in demand</h4>
+            <a href="jobs.html">Fresher jobs</a>
+            <a href="jobs.html">MNC jobs</a>
+            <a href="jobs.html">Remote jobs</a>
+            <a href="jobs.html">Work from home jobs</a>
+            <a href="jobs.html">Walk-in jobs</a>
+            <a href="jobs.html">Part-time jobs</a>
+          </div>
+          <div class="mega-column">
+            <h4>Jobs by location</h4>
+            <a href="jobs.html">Jobs in Delhi</a>
+            <a href="jobs.html">Jobs in Mumbai</a>
+            <a href="jobs.html">Jobs in Bangalore</a>
+            <a href="jobs.html">Jobs in Hyderabad</a>
+            <a href="jobs.html">Jobs in Chennai</a>
+            <a href="jobs.html">Jobs in Pune</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a href="interview.html" style="color: #7c3aed; font-weight: 600;">Companies</a>
+        <div class="mega-menu">
+          <div class="mega-column">
+            <h4>Explore categories</h4>
+            <a href="interview.html">Unicorn</a>
+            <a href="interview.html">MNC</a>
+            <a href="interview.html">Startup</a>
+            <a href="interview.html">Product based</a>
+            <a href="interview.html">Internet</a>
+          </div>
+          <div class="mega-column">
+            <h4>Explore collections</h4>
+            <a href="interview.html">Top companies</a>
+            <a href="interview.html">IT companies</a>
+            <a href="interview.html">Fintech companies</a>
+            <a href="interview.html">Sponsored companies</a>
+            <a href="interview.html">Featured companies</a>
+          </div>
+          <div class="mega-column">
+            <h4>Research companies</h4>
+            <a href="interview.html">Interview questions</a>
+            <a href="interview.html">Company salaries</a>
+            <a href="interview.html">Company reviews</a>
+            <a href="interview.html">Salary Calculator</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a href="post-job.html">Post a Job</a>
+      </div>
+
+      <div class="nav-item">
+        <a href="profile.html" class="profile-link">Profile</a>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button id="themeToggle">🌙</button>
+  <a href="login.html">
+    <button class="login-btn">Login</button>
+  </a>
+
+  <a href="signup.html">
+    <button class="signup-btn">Sign Up</button>
+  </a>
+</div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+
+    <div class="hero-left">
+      <span class="badge">Trusted by Students</span>
+
+      <h1>
+        Find Your Dream
+        <span>Internship & Job</span>
+      </h1>
+
+      <p>
+        Discover internships and full-time opportunities with an
+        attractive and modern student-focused job portal.
+      </p>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="heroSearchInput"
+          placeholder="Search jobs, skills or companies..."
+        />
+        <button onclick="window.location.href='jobs.html?search=' + encodeURIComponent(document.getElementById('heroSearchInput').value)">Search</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+
+  <div class="floating-card card-1" id="heroCard1" onclick="window.location.href='jobs.html'" style="cursor:pointer;">
+    <h3>Frontend Developer</h3>
+    <p>TechNova</p>
+    <span>₹6 LPA • Remote</span>
+  </div>
+
+  <div class="floating-card card-2" id="heroCard2" onclick="window.location.href='jobs.html'" style="cursor:pointer;">
+    <h3>UI/UX Intern</h3>
+    <p>DesignHive</p>
+    <span>Paid Internship</span>
+  </div>
+
+  <div class="floating-card card-3" id="heroCard3" onclick="window.location.href='jobs.html'" style="cursor:pointer;">
+    <h3>Java Developer</h3>
+    <p>CodeSphere</p>
+    <span>Chennai • Full Time</span>
+  </div>
+
+</div>
+
+  </section>
+  <section class="featured-jobs">
+
+  <div class="section-title">
+    <h2>Featured Opportunities</h2>
+    <p>Top internships and jobs picked for students.</p>
+  </div>
+
+  <div class="jobs-grid">
+
+    <div class="job-card">
+      <div class="job-tag">Remote</div>
+      <h3>Frontend Developer</h3>
+      <p>TechNova Solutions</p>
+      <span>₹6 LPA • Full Time</span>
+      <button onclick="window.location.href='jobs.html'">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <div class="job-tag">Internship</div>
+      <h3>UI/UX Designer</h3>
+      <p>Pixel Studio</p>
+      <span>Paid • 6 Months</span>
+      <button onclick="window.location.href='jobs.html'">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+      <div class="job-tag">Hybrid</div>
+      <h3>Java Developer</h3>
+      <p>CodeSphere</p>
+      <span>Chennai • ₹5 LPA</span>
+      <button onclick="window.location.href='jobs.html'">Apply Now</button>
+    </div>
+
+  </div>
+
+</section>
+<section class="stats">
+
+  <div class="stat-box">
+    <h2>10K+</h2>
+    <p>Active Jobs</p>
+  </div>
+
+  <div class="stat-box">
+    <h2>5K+</h2>
+    <p>Students Hired</p>
+  </div>
+
+  <div class="stat-box">
+    <h2>500+</h2>
+    <p>Partner Companies</p>
+  </div>
+
+  <div class="stat-box">
+    <h2>95%</h2>
+    <p>Success Rate</p>
+  </div>
+
+</section>
+<section class="categories">
+
+  <div class="section-title">
+    <h2>Explore Categories</h2>
+    <p>Choose your preferred career path.</p>
+  </div>
+
+  <div class="category-grid">
+    <div class="category-card" onclick="window.location.href='category.html?category=Software'">
+      <h3>Software Development</h3>
+      <p>Frontend, Backend & Full Stack roles.</p>
+    </div>
+
+    <div class="category-card" onclick="window.location.href='category.html?category=Design'">
+      <h3>UI / UX Design</h3>
+      <p>Creative design and prototyping jobs.</p>
+    </div>
+
+    <div class="category-card" onclick="window.location.href='category.html?category=Data'">
+      <h3>Data Analytics</h3>
+      <p>Data science and business analytics roles.</p>
+    </div>
+
+    <div class="category-card" onclick="window.location.href='category.html?category=Mobile'">
+      <h3>Mobile Development</h3>
+      <p>Android, iOS and cross-platform careers.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="interview-prep" style="padding: 80px 8%;">
+  <!-- Hero banner inside prep -->
+  <div class="prep-hero" style="background: linear-gradient(135deg, #faf5ff, #ffffff); border-radius: 20px; padding: 50px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; border: 1px solid #f3e8ff;">
+    <div class="prep-text" style="max-width: 50%;">
+      <h2 style="font-size: 40px; margin-bottom: 15px; color: #1e1b4b; line-height: 1.2;">Prepare for your<br><span style="color: #7c3aed;">dream job</span></h2>
+      <p style="color: #64748b; margin-bottom: 30px; line-height: 1.6; font-size: 16px;">Access thousands of real interview questions<br>from top companies and roles.</p>
+      <div class="prep-buttons" style="display: flex; gap: 15px;">
+        <button onclick="window.location.href='interview.html'" style="background: #7c3aed; color: white; padding: 14px 28px; border-radius: 10px; border: none; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 15px;">Start Practicing &rarr;</button>
+        <button onclick="window.location.href='interview.html'" style="background: white; color: #7c3aed; border: 1px solid #7c3aed; padding: 14px 28px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 15px;">Browse Companies</button>
+      </div>
+    </div>
+    <div class="prep-illustration" style="width: 45%; text-align: right;">
+      <img src="interview_prep_hero.png" style="width: 100%; max-width: 280px; border-radius: 24px; box-shadow: 0 20px 40px rgba(124, 58, 237, 0.1);" alt="Interview Prep">
+    </div>
+  </div>
+
+  <div class="prep-grids" style="display: flex; gap: 30px; flex-wrap: wrap;">
+    
+    <!-- Top Companies Grid -->
+    <div class="prep-companies" style="flex: 1; min-width: 300px; background: white; border: 1px solid #f1f5f9; border-radius: 20px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h3 style="margin: 0; font-size: 18px; color: #0f172a;">Top Companies</h3>
+        <a href="interview.html" style="color: #7c3aed; text-decoration: none; font-size: 14px; font-weight: 600;">View all</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 15px;">
+        
+        <div class="prep-card" onclick="window.location.href='interview.html?company=Amazon'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 20px 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+          <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.amazon.com&size=64" style="margin-bottom: 12px; width: 44px; border-radius: 10px;">
+          <h4 style="margin: 0 0 6px 0; font-size: 14px; color: #1e293b;">Amazon</h4>
+          <span style="font-size: 12px; color: #64748b; display: block;">1.7K+ questions</span>
+          <div style="margin-top: 10px; font-size: 10px; background: #fff7ed; color: #ea580c; display: inline-block; padding: 4px 8px; border-radius: 12px; font-weight: 600;">🔥 Most Popular</div>
+        </div>
+
+        <div class="prep-card" onclick="window.location.href='interview.html?company=TCS'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 20px 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+          <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.tcs.com&size=64" style="margin-bottom: 12px; width: 44px; border-radius: 10px;">
+          <h4 style="margin: 0 0 6px 0; font-size: 14px; color: #1e293b;">TCS</h4>
+          <span style="font-size: 12px; color: #64748b; display: block;">2.5K+ questions</span>
+        </div>
+
+        <div class="prep-card" onclick="window.location.href='interview.html?company=Accenture'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 20px 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+          <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.accenture.com&size=64" style="margin-bottom: 12px; width: 44px; border-radius: 10px;">
+          <h4 style="margin: 0 0 6px 0; font-size: 14px; color: #1e293b;">Accenture</h4>
+          <span style="font-size: 12px; color: #64748b; display: block;">2K+ questions</span>
+        </div>
+
+        <div class="prep-card" onclick="window.location.href='interview.html?company=Cognizant'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 20px 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+          <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.cognizant.com&size=64" style="margin-bottom: 12px; width: 44px; border-radius: 10px;">
+          <h4 style="margin: 0 0 6px 0; font-size: 14px; color: #1e293b;">Cognizant</h4>
+          <span style="font-size: 12px; color: #64748b; display: block;">1.6K+ questions</span>
+        </div>
+        
+        <div class="prep-card" onclick="window.location.href='interview.html?company=Flipkart'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 20px 10px; text-align: center; cursor: pointer; transition: 0.3s;">
+          <img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.flipkart.com&size=64" style="margin-bottom: 12px; width: 44px; border-radius: 10px;">
+          <h4 style="margin: 0 0 6px 0; font-size: 14px; color: #1e293b;">Flipkart</h4>
+          <span style="font-size: 12px; color: #64748b; display: block;">488+ questions</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Popular Roles Grid -->
+    <div class="prep-roles" style="flex: 1; min-width: 300px; background: white; border: 1px solid #f1f5f9; border-radius: 20px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h3 style="margin: 0; font-size: 18px; color: #0f172a;">Popular Roles</h3>
+        <a href="interview.html" style="color: #7c3aed; text-decoration: none; font-size: 14px; font-weight: 600;">View all</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        
+        <div class="prep-role-card" onclick="window.location.href='interview.html'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 15px; display: flex; align-items: center; cursor: pointer; transition: 0.3s;">
+          <div style="width: 44px; height: 44px; background: #f3e8ff; color: #7c3aed; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 20px;">💻</div>
+          <div style="flex: 1;">
+            <h4 style="margin: 0 0 4px 0; font-size: 14px; color: #1e293b;">Software Engineer</h4>
+            <span style="font-size: 12px; color: #64748b;">7.2K+ questions</span>
+          </div>
+          <span style="color: #cbd5e1; font-size: 20px;">&rsaquo;</span>
+        </div>
+
+        <div class="prep-role-card" onclick="window.location.href='interview.html'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 15px; display: flex; align-items: center; cursor: pointer; transition: 0.3s;">
+          <div style="width: 44px; height: 44px; background: #f3e8ff; color: #7c3aed; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 20px;">📊</div>
+          <div style="flex: 1;">
+            <h4 style="margin: 0 0 4px 0; font-size: 14px; color: #1e293b;">Financial Analyst</h4>
+            <span style="font-size: 12px; color: #64748b;">894+ questions</span>
+          </div>
+          <span style="color: #cbd5e1; font-size: 20px;">&rsaquo;</span>
+        </div>
+
+        <div class="prep-role-card" onclick="window.location.href='interview.html'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 15px; display: flex; align-items: center; cursor: pointer; transition: 0.3s;">
+          <div style="width: 44px; height: 44px; background: #dcfce7; color: #166534; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 20px;">📈</div>
+          <div style="flex: 1;">
+            <h4 style="margin: 0 0 4px 0; font-size: 14px; color: #1e293b;">Business Analyst</h4>
+            <span style="font-size: 12px; color: #64748b;">2.8K+ questions</span>
+          </div>
+          <span style="color: #cbd5e1; font-size: 20px;">&rsaquo;</span>
+        </div>
+
+        <div class="prep-role-card" onclick="window.location.href='interview.html'" style="border: 1px solid #f1f5f9; border-radius: 14px; padding: 15px; display: flex; align-items: center; cursor: pointer; transition: 0.3s;">
+          <div style="width: 44px; height: 44px; background: #fee2e2; color: #991b1b; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 20px;">🎯</div>
+          <div style="flex: 1;">
+            <h4 style="margin: 0 0 4px 0; font-size: 14px; color: #1e293b;">Sales & Marketing</h4>
+            <span style="font-size: 12px; color: #64748b;">991 questions</span>
+          </div>
+          <span style="color: #cbd5e1; font-size: 20px;">&rsaquo;</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="how-it-works">
+
+  <div class="section-title">
+    <h2>How It Works</h2>
+    <p>Just 3 simple steps to land your dream job.</p>
+  </div>
+
+  <div class="steps">
+
+    <div class="step-card" onclick="window.location.href='profile.html'" style="cursor: pointer;">
+      <h3>Create Profile</h3>
+      <p>Sign up and complete your student profile.</p>
+    </div>
+
+    <div class="step-card" onclick="window.location.href='jobs.html'" style="cursor: pointer;">
+      <h3>Search Jobs</h3>
+      <p>Browse internships and full-time opportunities.</p>
+    </div>
+
+    <div class="step-card" onclick="window.location.href='jobs.html'" style="cursor: pointer;">
+      <h3>Apply & Get Hired</h3>
+      <p>Apply with one click and track your applications.</p>
+    </div>
+
+  </div>
+
+</section>
+<section class="ai-resume-optimizer">
+  <div class="section-title">
+    <h2>AI Resume Optimizer</h2>
+    <p>Upload your resume and let our AI compare it against real job requirements.</p>
+  </div>
+  <div class="resume-container">
+    <div class="resume-upload-box">
+      <h3>Upload Your Resume</h3>
+      <p>Supports PDF, DOCX</p>
+      <input type="file" id="resumeUpload" hidden />
+      <label for="resumeUpload" class="upload-btn">Choose File</label>
+    </div>
+    <div class="resume-results">
+      <h3>Skill Gap Analysis</h3>
+      <div class="skills-match">
+        <span class="skill-tag matched">React</span>
+        <span class="skill-tag matched">JavaScript</span>
+        <span class="skill-tag missing">TypeScript (Missing)</span>
+        <span class="skill-tag missing">Redux (Missing)</span>
+      </div>
+      <div class="match-score">Match Score: <strong>75%</strong></div>
+      <button class="improve-btn">Get Course Suggestions</button>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-showcase">
+  <div class="section-title">
+    <h2>Project Portfolio Showcase</h2>
+    <p>Show off your GitHub repositories and live projects to recruiters instantly.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <div class="portfolio-header">
+        <h3>E-Commerce Platform</h3>
+        <span class="portfolio-link">Live</span>
+      </div>
+      <p>A full-stack React & Node.js application with Stripe integration.</p>
+      <div class="tech-stack">
+        <span>React</span><span>Node.js</span><span>MongoDB</span>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-header">
+        <h3>AI Chat App</h3>
+        <span class="portfolio-link">GitHub</span>
+      </div>
+      <p>Real-time chat application using WebSockets and OpenAI API.</p>
+      <div class="tech-stack">
+        <span>Python</span><span>React</span><span>Socket.io</span>
+      </div>
+    </div>
+  </div>
+  <div class="portfolio-cta">
+    <button class="add-project-btn">Connect GitHub</button>
+  </div>
+</section>
+
+<section class="top-companies">
+
+  <div class="section-title">
+    <h2>Top companies hiring now</h2>
+  </div>
+
+  <div class="hiring-categories-grid">
+    
+    <!-- MNCs -->
+    <div class="hiring-category-card" style="cursor: pointer;" onclick="window.location.href='jobs.html'">
+      <div class="hiring-card-header">
+        <h3 style="color:#1f2937; margin:0; font-size:18px;">MNCs <span style="color:#6b7280; font-weight:normal; margin-left:4px;">&rsaquo;</span></h3>
+      </div>
+      <p style="color:#6b7280; font-size:13px; margin-top:4px; margin-bottom:16px;">1.2K+ are actively hiring</p>
+      <div class="hiring-logos">
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.google.com&size=128" alt="Google"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.microsoft.com&size=128" alt="Microsoft"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.amazon.com&size=128" alt="Amazon"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.tata.com&size=128" alt="TATA"></div>
+      </div>
+    </div>
+
+    <!-- Edtech -->
+    <div class="hiring-category-card" style="cursor: pointer;" onclick="window.location.href='jobs.html'">
+      <div class="hiring-card-header">
+        <h3 style="color:#1f2937; margin:0; font-size:18px;">Edtech <span style="color:#6b7280; font-weight:normal; margin-left:4px;">&rsaquo;</span></h3>
+      </div>
+      <p style="color:#6b7280; font-size:13px; margin-top:4px; margin-bottom:16px;">171 are actively hiring</p>
+      <div class="hiring-logos">
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.udemy.com&size=128" alt="Udemy"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.coursera.org&size=128" alt="Coursera"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.khanacademy.org&size=128" alt="Khan"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.skillsoft.com&size=128" alt="Skillsoft"></div>
+      </div>
+    </div>
+
+    <!-- Healthcare -->
+    <div class="hiring-category-card" style="cursor: pointer;" onclick="window.location.href='jobs.html'">
+      <div class="hiring-card-header">
+        <h3 style="color:#1f2937; margin:0; font-size:18px;">Healthcare <span style="color:#6b7280; font-weight:normal; margin-left:4px;">&rsaquo;</span></h3>
+      </div>
+      <p style="color:#6b7280; font-size:13px; margin-top:4px; margin-bottom:16px;">751 are actively hiring</p>
+      <div class="hiring-logos">
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.optum.com&size=128" alt="Optum"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.apollohospitals.com&size=128" alt="Apollo"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.novartis.com&size=128" alt="Novartis"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.pfizer.com&size=128" alt="Pfizer"></div>
+      </div>
+    </div>
+
+    <!-- Unicorns -->
+    <div class="hiring-category-card" style="cursor: pointer;" onclick="window.location.href='jobs.html'">
+      <div class="hiring-card-header">
+        <h3 style="color:#1f2937; margin:0; font-size:18px;">Unicorns <span style="color:#6b7280; font-weight:normal; margin-left:4px;">&rsaquo;</span></h3>
+      </div>
+      <p style="color:#6b7280; font-size:13px; margin-top:4px; margin-bottom:16px;">99 are actively hiring</p>
+      <div class="hiring-logos">
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.swiggy.com&size=128" alt="Swiggy"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.zomato.com&size=128" alt="Zomato"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.oyorooms.com&size=128" alt="OYO"></div>
+        <div class="logo-box"><img src="https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://cred.club&size=128" alt="Cred"></div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+  <script src="script.js"></script>
+</body>
+</html>

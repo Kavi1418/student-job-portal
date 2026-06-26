@@ -1,0 +1,67 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #7c3aed, #c4b5fd);
+}
+
+.signup-card {
+  width: 400px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.signup-card h1 {
+  color: #7c3aed;
+  margin-bottom: 10px;
+}
+
+.signup-card p {
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.signup-card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  outline: none;
+}
+
+.signup-card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #7c3aed;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.signup-card button:hover {
+  background: #6d28d9;
+}
+
+.login-text {
+  margin-top: 20px;
+}
+
+.login-text a {
+  color: #7c3aed;
+  text-decoration: none;
+  font-weight: 600;
+}
